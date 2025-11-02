@@ -1,0 +1,172 @@
+Smart City Scheduling System
+A comprehensive Java implementation for city service task scheduling using advanced graph algorithms. This project analyzes task dependencies, detects cycles, and optimizes execution order using Strongly Connected Components (SCC), Topological Sorting, and Shortest Path algorithms.
+
+Features
+Cycle Detection & Compression: Identify strongly connected components using Tarjan's algorithm
+
+Dependency Resolution: Convert cyclic graphs to DAGs via condensation
+
+Optimal Scheduling: Compute topological order for task execution
+
+Path Optimization: Find shortest and critical paths in task dependencies
+
+Performance Analysis: Comprehensive metrics and timing for all algorithms
+
+Multi-dataset Testing: 9 different graph structures for thorough testing
+
+Project Structure
+DAAassing4/
+├── pom.xml
+├── README.md
+├── data/
+│   ├── small/          # 6-10 nodes: Simple cases, 1-2 cycles or pure DAG
+│   ├── medium/         # 10-20 nodes: Mixed structures, several SCCs
+│   └── large/          # 20-50 nodes: Performance and timing tests
+└── src/
+    └── main/java/com/smartcity/
+        ├── Main.java                   # Main application entry point
+        ├── BatchAnalyzer.java          # Batch analysis across all datasets
+        ├── model/                      # Data structures
+        │   ├── GraphData.java          # JSON deserialization model
+        │   ├── Graph.java              # Graph representation and operations
+        │   └── Edge.java               # Edge with weight representation
+        ├── scc/                        # Strongly Connected Components
+        │   ├── TarjanSCC.java          # Tarjan's SCC algorithm implementation
+        │   └── SCCResult.java          # SCC analysis results container
+        ├── topo/                       # Topological Sorting
+        │   └── TopologicalSort.java    # DFS-based topological sort
+        └── dagsp/                      # DAG Shortest Paths
+            ├── DAGShortestPath.java    # Single-source shortest paths in DAG
+            └── CriticalPath.java       # Longest path (critical path) analysis
+Dataset Analysis
+Small Datasets (6-10 nodes)
+small_1_simple_dag.json - Pure directed acyclic graph for baseline testing
+
+small_2_single_cycle.json - Contains one 3-node cycle (0→1→2→0)
+
+small_3_mixed_cycles.json - Multiple small cycles with acyclic components
+
+Medium Datasets (10-20 nodes)
+medium_1_sparse_multiple_scc.json - Sparse graph with 3-5 strongly connected components
+
+medium_2_dense_dag.json - High-density DAG for performance testing
+
+medium_3_mixed_density.json - Combined dense and sparse regions
+
+Large Datasets (20-50 nodes)
+large_1_performance_sparse.json - Large linear chain with minimal branching
+
+large_2_performance_dense.json - Fully connected DAG for worst-case analysis
+
+large_3_city_services_realistic.json - Realistic city service dependencies simulation
+
+Algorithm Analysis
+1. Strongly Connected Components (Tarjan's Algorithm)
+Implementation: TarjanSCC.java
+Time Complexity: O(V + E)
+ Space Complexity: O(V)
+
+Key Features:
+
+Uses depth-first search with low-link values
+
+Maintains stack for component identification
+
+Builds condensation graph automatically
+
+Handles both cyclic and acyclic graphs
+
+Output:
+
+List of strongly connected components
+
+Component mapping for each node
+
+Condensation DAG
+
+2. Topological Sorting
+Implementation: TopologicalSort.java
+Time Complexity: O(V + E)
+Space Complexity: O(V)
+
+Key Features:
+
+DFS-based implementation with cycle detection
+
+Uses temporary marks for cycle identification
+
+Throws exception if cycles are detected
+
+Works on condensation graph after SCC compression
+
+3. DAG Shortest Path
+Implementation: DAGShortestPath.java
+Time Complexity: O(V + E)
+Space Complexity: O(V)
+Key Features:
+
+Uses topological order for efficient processing
+
+Handles both positive and negative weights
+
+Reconstructs actual paths, not just distances
+
+Works on the condensation graph
+
+4. Critical Path Analysis
+Implementation: CriticalPath.java
+Time Complexity: O(V + E)
+Space Complexity: O(V)
+
+Key Features:
+
+Finds longest path in DAG (critical path)
+
+Uses edge weights for path length calculation
+
+Essential for project scheduling and task dependencies
+
+Identifies bottleneck tasks in scheduling
+Performance Characteristics
+Time Complexities
+Algorithm	Best Case	Average Case	Worst Case	Space
+Tarjan's SCC	O(V+E)	O(V+E)	O(V+E)	O(V)
+Topological Sort	O(V+E)	O(V+E)	O(V+E)	O(V)
+DAG Shortest Path	O(V+E)	O(V+E)	O(V+E)	O(V)
+Critical Path	O(V+E)	O(V+E)	O(V+E)	O(V)
+Memory Usage
+Graph Representation: Adjacency list - O(V+E)
+
+SCC Algorithm: O(V) for indices, low-links, and stack
+
+Path Algorithms: O(V) for distance and predecessor arrays
+
+Code Analysis
+Design Patterns Used
+Strategy Pattern: Different algorithms for SCC, topological sort, and path finding
+
+Builder Pattern: Graph construction from JSON data
+
+Result Object Pattern: Separate result classes for each algorithm
+
+Factory Method: Graph.fromGraphData() for graph creation
+
+Key Design Decisions
+Separation of Concerns: Each algorithm in its own package with clear interfaces
+
+Immutability: Result objects are immutable for thread safety
+
+Error Handling: Proper exception handling for invalid graphs
+
+Performance Tracking: Built-in timing and operation counting
+
+Flexible Input: JSON-based input for easy dataset management
+
+Algorithmic Optimizations
+Tarjan's SCC: Single DFS pass with efficient stack operations
+
+Topological Sort: Cycle detection during DFS traversal
+
+DAG Processing: Leverages topological order for linear-time path algorithms
+
+Memory Efficiency: Reuses arrays and minimizes object creation
